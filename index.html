@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBS Tech - Automação com Agentes de IA</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset e Estilos Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --azul-royal-profundo: #0a0f2e;
+            --azul-royal-escuro: #151b44;
+            --azul-royal-medio: #1d2560;
+            --azul-royal-claro: #2a3478;
+            --ciano-eletrico: #00f7ff;
+            --ciano-vibrante: #00e1ff;
+            --ciano-suave: #00c6ff;
+            --branco-puro: #ffffff;
+            --cinza-luz: #e6f7ff;
+            --cinza-escuro: #0d1228;
+            --gradiente-royal: linear-gradient(135deg, var(--azul-royal-profundo) 0%, var(--azul-royal-escuro) 50%, var(--azul-royal-medio) 100%);
+            --gradiente-ciano: linear-gradient(90deg, var(--ciano-vibrante) 0%, var(--ciano-eletrico) 100%);
+            --gradiente-ciano-suave: linear-gradient(90deg, var(--ciano-suave) 0%, var(--ciano-eletrico) 50%);
+        }
+
+        body {
+            background-color: var(--azul-royal-profundo);
+            color: var(--branco-puro);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        /* Efeitos Elétricos e Futuristas */
+        .ciano-glow {
+            text-shadow: 0 0 10px var(--ciano-suave), 0 0 20px var(--ciano-suave), 0 0 30px rgba(0, 247, 255, 0.5);
+        }
+
+        .pulse-eletric {
+            animation: pulseElectric 2s infinite;
+        }
+
+        @keyframes pulseElectric {
+            0% { 
+                opacity: 0.8;
+                box-shadow: 0 0 5px var(--ciano-eletrico);
+            }
+            50% { 
+                opacity: 1;
+                box-shadow: 0 0 20px var(--ciano-eletrico), 0 0 30px rgba(0, 247, 255, 0.4);
+            }
+            100% { 
+                opacity: 0.8;
+                box-shadow: 0 0 5px var(--ciano-eletrico);
+            }
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background-color: var(--ciano-eletrico);
+            border-radius: 50%;
+            animation: sparkle 3s infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Header e Navegação */
+        header {
+            background-color: rgba(10, 15, 46, 0.98);
+            backdrop-filter: blur(15px);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(0, 247, 255, 0.3);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            color: var(--ciano-eletrico);
+            font-size: 2.5rem;
+            filter: drop-shadow(0 0 5px var(--ciano-eletrico));
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--gradiente-ciano);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px rgba(0, 247, 255, 0.3);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--branco-puro);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a:hover {
+            color: var(--ciano-eletrico);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradiente-ciano);
+            transition: width 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--ciano-eletrico);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding-top: 150px;
+            background: var(--gradiente-royal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(0, 247, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(0, 247, 255, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(0, 247, 255, 0.05) 0%, transparent 50%);
+            background-size: cover;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--cinza-luz);
+            max-width: 600px;
+        }
+
+        .highlight {
+            color: var(--ciano-eletrico);
+            font-weight: 800;
+            text-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 40px;
+            background: var(--gradiente-ciano);
+            color: var(--azul-royal-profundo);
+            text-decoration: none;
+            font-weight: 800;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            letter-spacing: 0.5px;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s;
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 247, 255, 0.4);
+        }
+
+        .ai-orb {
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--ciano-eletrico) 0%, rgba(0, 247, 255, 0.1) 70%);
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: float 6s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(0, 247, 255, 0.5));
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            33% { transform: translateY(-20px) rotate(2deg); }
+            66% { transform: translateY(10px) rotate(-2deg); }
+        }
+
+        .ai-orb::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(var(--ciano-eletrico), var(--ciano-vibrante), var(--ciano-suave), var(--ciano-eletrico));
+            animation: rotate 15s linear infinite;
+            opacity: 0.4;
+            filter: blur(10px);
+        }
+
+        .ai-orb::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(transparent, transparent, transparent, var(--ciano-eletrico));
+            animation: rotate 8s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .ai-orb i {
+            font-size: 6rem;
+            color: var(--branco-puro);
+            position: relative;
+            z-index: 2;
+            filter: drop-shadow(0 0 10px rgba(0, 247, 255, 0.7));
+        }
+
+        /* Serviços */
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            font-size: 2.5rem;
+            position: relative;
+        }
+
+        .section-title span {
+            background: var(--gradiente-ciano);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: var(--gradiente-ciano);
+            border-radius: 2px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: rgba(29, 37, 96, 0.7);
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(0, 247, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 247, 255, 0.1), transparent);
+            transition: left 0.7s;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--ciano-eletrico);
+            box-shadow: 0 15px 30px rgba(0, 247, 255, 0.2);
+        }
+
+        .service-icon {
+            font-size: 3.5rem;
+            color: var(--ciano-eletrico);
+            margin-bottom: 25px;
+            filter: drop-shadow(0 0 8px rgba(0, 247, 255, 0.5));
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--ciano-eletrico);
+        }
+
+        /* Sobre */
+        .about {
+            background-color: var(--cinza-escuro);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 70% 20%, rgba(0, 247, 255, 0.05) 0%, transparent 50%);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-image {
+            flex: 1;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .stat {
+            text-align: center;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: var(--gradiente-ciano);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(0, 247, 255, 0.3);
+        }
+
+        .stat-text {
+            font-size: 0.9rem;
+            color: var(--cinza-luz);
+            margin-top: 5px;
+        }
+
+        /* Contato */
+        .contact {
+            text-align: center;
+            position: relative;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 50%, rgba(0, 247, 255, 0.05) 0%, transparent 50%);
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .form-group label {
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--ciano-suave);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 18px;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 247, 255, 0.3);
+            background-color: rgba(10, 15, 46, 0.7);
+            color: var(--branco-puro);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--ciano-eletrico);
+            box-shadow: 0 0 15px rgba(0, 247, 255, 0.3);
+            background-color: rgba(10, 15, 46, 0.9);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--azul-royal-profundo);
+            padding: 60px 0 30px;
+            border-top: 1px solid rgba(0, 247, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 10% 90%, rgba(0, 247, 255, 0.05) 0%, transparent 50%);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-logo {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .footer-links {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-links h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--ciano-eletrico);
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-links h3::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--gradiente-ciano);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--cinza-luz);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: inline-block;
+            padding: 2px 0;
+        }
+
+        .footer-links a:hover {
+            color: var(--ciano-eletrico);
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(0, 247, 255, 0.1);
+            color: var(--branco-puro);
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 247, 255, 0.2);
+        }
+
+        .social-links a:hover {
+            background: var(--gradiente-ciano);
+            color: var(--azul-royal-profundo);
+            transform: translateY(-5px) scale(1.1);
+            border-color: transparent;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--cinza-luz);
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Responsividade */
+        @media (max-width: 992px) {
+            .hero-content, .about-content {
+                flex-direction: column;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .ai-orb {
+                width: 280px;
+                height: 280px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: rgba(10, 15, 46, 0.98);
+                flex-direction: column;
+                padding: 20px;
+                text-align: center;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+                border-top: 1px solid rgba(0, 247, 255, 0.2);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 30px;
+                align-items: center;
+            }
+            
+            .stat {
+                min-width: 200px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .btn {
+                padding: 14px 30px;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            .ai-orb {
+                width: 240px;
+                height: 240px;
+            }
+            
+            .ai-orb i {
+                font-size: 4.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header e Navegação -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="logo-text">SBS Tech</div>
+                </div>
+                
+                <ul class="nav-links">
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+                
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Automação Inteligente com <span class="highlight">Agentes de IA</span></h1>
+                    <p>Na SBS Tech, desenvolvemos soluções de automação com agentes de IA que transformam processos complexos em sistemas inteligentes e autônomos. Potencialize sua empresa com tecnologia de ponta.</p>
+                    <a href="#contato" class="btn pulse-eletric">Solicitar Demonstração</a>
+                </div>
+                <div class="hero-image">
+                    <div class="ai-orb">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Serviços -->
+    <section id="servicos" class="services">
+        <div class="container">
+            <h2 class="section-title">Nossos <span>Serviços</span></h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3>Automação de Processos</h3>
+                    <p>Agentes de IA especializados para automatizar tarefas complexas, aumentando a produtividade em até 300% com algoritmos adaptativos.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>Assistentes Virtuais Inteligentes</h3>
+                    <p>Assistentes de IA que entendem contexto, aprendem com interações e fornecem suporte personalizado 24/7 para sua equipe.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-network"></i>
+                    </div>
+                    <h3>Análise Preditiva</h3>
+                    <p>Nossos agentes analisam dados em tempo real para prever tendências e identificar oportunidades de otimização com precisão.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h3>Integração de Sistemas</h3>
+                    <p>Conectamos diferentes plataformas através de agentes de IA que facilitam a comunicação e o fluxo de dados entre sistemas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre -->
+    <section id="sobre" class="about">
+        <div class="container">
+            <h2 class="section-title">Sobre a <span>SBS Tech</span></h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Fundada em 2025, a SBS Tech é líder em soluções de automação com agentes de inteligência artificial. Nossa missão é revolucionar a maneira como as empresas operam, tornando processos complexos em sistemas autônomos e inteligentes.</p>
+                    <p>Com uma equipe de especialistas em IA, machine learning e automação, desenvolvemos soluções personalizadas que se adaptam às necessidades específicas de cada cliente, proporcionando eficiência, redução de custos e vantagem competitiva.</p>
+                    
+                    <div class="stats">
+                        <div class="stat">
+                            <div class="stat-number">200+</div>
+                            <div class="stat-text">Projetos Concluídos</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">99%</div>
+                            <div class="stat-text">Satisfação do Cliente</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">50+</div>
+                            <div class="stat-text">Especialistas em IA</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">24/7</div>
+                            <div class="stat-text">Suporte Especializado</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="ai-orb" style="width: 280px; height: 280px;">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" class="contact">
+        <div class="container">
+            <h2 class="section-title">Entre em <span>Contato</span></h2>
+            <p style="margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto;">Pronto para revolucionar seus processos com agentes de IA? Entre em contato conosco para uma consulta gratuita e personalizada.</p>
+            
+            <form class="contact-form">
+                <div class="form-group">
+                    <label for="nome">Nome Completo</label>
+                    <input type="text" id="nome" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">E-mail Corporativo</label>
+                    <input type="email" id="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="empresa">Empresa</label>
+                    <input type="text" id="empresa">
+                </div>
+                
+                <div class="form-group">
+                    <label for="telefone">Telefone</label>
+                    <input type="tel" id="telefone">
+                </div>
+                
+                <div class="form-group">
+                    <label for="mensagem">Descreva sua necessidade</label>
+                    <textarea id="mensagem" rows="6" placeholder="Descreva como podemos ajudar sua empresa com automação de IA..." required></textarea>
+                </div>
+                
+                <button type="submit" class="btn">Enviar Mensagem</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="logo-text">SBS Tech</div>
+                    </div>
+                    <p style="margin-top: 20px; line-height: 1.8;">Líder em automação com agentes de IA, transformando processos complexos em sistemas inteligentes que impulsionam a eficiência e inovação empresarial.</p>
+                    <div class="social-links">
+                        <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Navegação</h3>
+                    <ul>
+                        <li><a href="#inicio">Início</a></li>
+                        <li><a href="#servicos">Serviços</a></li>
+                        <li><a href="#sobre">Sobre Nós</a></li>
+                        <li><a href="#contato">Contato</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Serviços</h3>
+                    <ul>
+                        <li><a href="#">Automação de Processos</a></li>
+                        <li><a href="#">Assistentes Virtuais IA</a></li>
+                        <li><a href="#">Análise Preditiva</a></li>
+                        <li><a href="#">Integração de Sistemas</a></li>
+                        <li><a href="#">Consultoria em IA</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Contato</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Av. Tecnologia, 1234 - São Paulo, SP</li>
+                        <li><i class="fas fa-phone"></i> (11) 99999-9999</li>
+                        <li><i class="fas fa-envelope"></i> contato@sbstechnologia.com</li>
+                        <li><i class="fas fa-clock"></i> Seg-Sex: 9h-18h</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 SBS Tech. Todos os direitos reservados. | Desenvolvido com <i class="fas fa-heart" style="color: var(--ciano-eletrico);"></i> e IA</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu móvel
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenu.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+            mobileMenu.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Fechar menu ao clicar em um link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenu.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Scroll suave para âncoras
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Formulário de contato
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Simulação de envio
+            const nome = document.getElementById('nome').value;
+            const email = document.getElementById('email').value;
+            
+            // Efeito visual de sucesso
+            const btn = this.querySelector('.btn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check"></i> Mensagem Enviada!';
+            btn.style.background = 'var(--gradiente-ciano-suave)';
+            
+            setTimeout(() => {
+                alert(`Obrigado, ${nome}! Sua mensagem foi enviada com sucesso. Entraremos em contato em breve no e-mail ${email}.`);
+                btn.innerHTML = originalText;
+                btn.style.background = '';
+                this.reset();
+            }, 1500);
+        });
+
+        // Efeito de partículas ciano
+        const heroSection = document.querySelector('.hero');
+        const numParticles = 25;
+        
+        for(let i = 0; i < numParticles; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('sparkle');
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 5 + 's';
+            particle.style.animationDuration = Math.random() * 3 + 2 + 's';
+            particle.style.width = Math.random() * 6 + 2 + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.opacity = Math.random() * 0.7 + 0.3;
+            heroSection.appendChild(particle);
+        }
+
+        // Efeito de digitação no título (simulado)
+        const heroTitle = document.querySelector('.hero h1');
+        const originalTitle = heroTitle.innerHTML;
+        
+        // Adicionar efeito de brilho intermitente ao título
+        setInterval(() => {
+            heroTitle.classList.toggle('ciano-glow');
+        }, 3000);
+    </script>
+</body>
+</html>
